@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carros Disponíveis</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>⚡ Menu</h2>
+            <nav>
+                <a href="/projects.html">Projetos</a>
+                <a href="/lista_carros" class="ativo">Carros</a>
+                <a href="/gerencia_carros">Gerenciar</a>
+                <a href="/cadastro_usuario.html">Cadastro</a>
+                <a href="/login_usuario.html">Login</a>
+            </nav>
+        </div>
+
+        <div class="main">
+            <h1>Carros Disponíveis</h1>
+
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Ano</th>
+                        <th>Disponibilidade</th>
+                        <th>Ação</th>
+                    </tr>
+
+                    <% for (var i = 0; i < carros.length; i++) { %>
+                    <tr>
+                        <td><%= carros[i].marca %></td>
+                        <td><%= carros[i].modelo %></td>
+                        <td><%= carros[i].ano %></td>
+                        <td>
+                            <% if (carros[i].qtde_disponivel <= 0) { %>
+                                <span class="badge-esgotado">Esgotado</span>
+                            <% } else { %>
+                                <span class="badge-ok"><%= carros[i].qtde_disponivel %> un.</span>
+                            <% } %>
+                        </td>
+                        <td>
+                            <% if (carros[i].qtde_disponivel > 0) { %>
+                                <form action="/vender_carro" method="post" style="display:inline; flex-direction:row;">
+                                    <input type="hidden" name="id" value="<%= carros[i]._id %>">
+                                    <button class="btn-aviso">Comprar</button>
+                                </form>
+                            <% } else { %>
+                                <span class="badge-esgotado">Esgotado</span>
+                            <% } %>
+                        </td>
+                    </tr>
+                    <% } %>
+                </table>
+
+                <% if (carros.length === 0) { %>
+                    <p style="text-align:center; padding:20px;">Nenhum carro cadastrado ainda.</p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

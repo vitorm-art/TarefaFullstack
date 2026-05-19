@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciamento de Carros</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>⚡ Menu</h2>
+            <nav>
+                <a href="/projects.html">Projetos</a>
+                <a href="/lista_carros">Carros</a>
+                <a href="/gerencia_carros" class="ativo">Gerenciar</a>
+                <a href="/cadastro_usuario.html">Cadastro</a>
+                <a href="/login_usuario.html">Login</a>
+            </nav>
+        </div>
+
+        <div class="main">
+            <h1>Gerenciamento de Carros</h1>
+
+            <h2>Cadastrar Novo Carro</h2>
+            <div class="card" style="max-width:560px;">
+                <form action="/cadastrar_carro" method="post">
+                    <label>Marca</label>
+                    <input type="text" name="marca" placeholder="Ex: Toyota" required>
+
+                    <label>Modelo</label>
+                    <input type="text" name="modelo" placeholder="Ex: Corolla" required>
+
+                    <label>Ano</label>
+                    <input type="text" name="ano" placeholder="Ex: 2023" required>
+
+                    <label>Quantidade disponível</label>
+                    <input type="number" name="qtde" placeholder="Ex: 5" min="0" required>
+
+                    <input type="submit" value="+ Cadastrar Carro">
+                </form>
+            </div>
+
+            <h2>Carros Cadastrados</h2>
+
+            <% if (carros.length === 0) { %>
+                <p>Nenhum carro cadastrado ainda.</p>
+            <% } %>
+
+            <% for (var i = 0; i < carros.length; i++) { %>
+            <div class="carro-card">
+                <div class="carro-nome">
+                    🚗 <%= carros[i].marca %> <%= carros[i].modelo %>
+                    <span style="color:#888899; font-weight:normal; font-size:13px;"> — <%= carros[i].ano %></span>
+                    &nbsp;
+                    <% if (carros[i].qtde_disponivel <= 0) { %>
+                        <span class="badge-esgotado">Esgotado</span>
+                    <% } else { %>
+                        <span class="badge-ok"><%= carros[i].qtde_disponivel %> un.</span>
+                    <% } %>
+                </div>
+
+                <div class="carro-acoes">
+                    <form action="/atualizar_carro" method="post">
+                        <input type="hidden" name="id" value="<%= carros[i]._id %>">
+                        <input type="text"   name="marca"  value="<%= carros[i].marca %>"           placeholder="Marca">
+                        <input type="text"   name="modelo" value="<%= carros[i].modelo %>"          placeholder="Modelo">
+                        <input type="text"   name="ano"    value="<%= carros[i].ano %>"             placeholder="Ano">
+                        <input type="number" name="qtde"   value="<%= carros[i].qtde_disponivel %>" placeholder="Qtde" min="0" style="width:75px;">
+                        <button type="submit">Salvar</button>
+                    </form>
+
+                    <form action="/remover_carro" method="post" style="display:inline; flex-direction:row;">
+                        <input type="hidden" name="id" value="<%= carros[i]._id %>">
+                        <button class="btn-perigo">Remover</button>
+                    </form>
+
+                    <% if (carros[i].qtde_disponivel > 0) { %>
+                        <form action="/vender_carro" method="post" style="display:inline; flex-direction:row;">
+                            <input type="hidden" name="id" value="<%= carros[i]._id %>">
+                            <button class="btn-aviso">Vender</button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+            <% } %>
+
+        </div>
+    </div>
+</body>
+</html>
